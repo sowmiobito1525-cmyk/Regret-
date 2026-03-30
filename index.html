@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Pondatii ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: black;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    padding: 30px;
+}
+
+.page.active {
+    display: block;
+}
+
+.main-photo {
+    width: 240px;
+    height: 240px;
+    border-radius: 20px;
+    object-fit: cover;
+    margin-top: 20px;
+    filter: blur(8px) brightness(0.6);
+    animation: focus 3s forwards, zoom 10s infinite alternate;
+}
+
+@keyframes focus {
+    to { filter: blur(0) brightness(1); }
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    background: crimson;
+    border: none;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.emoji {
+    position: absolute;
+    font-size: 25px;
+    animation: floatUp 1s ease forwards;
+}
+
+@keyframes floatUp {
+    0% {opacity:1; transform: translateY(0);}
+    100% {opacity:0; transform: translateY(-100px);}
+}
+
+.final-text {
+    font-size: 40px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 10px pink;}
+    to {text-shadow: 0 0 40px red;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="bgm.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active">
+    <img src="couple.jpg" class="main-photo">
+    <h1>😔 Sorry Dii...</h1>
+    <p id="typing"></p>
+    <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+    <img src="couple.jpg" class="main-photo">
+    <h2>💬 Unmai Pesalama...</h2>
+
+    <p>👉 Nee avala vittu poiru avala vida unaku bettera neraya peru kedaipaga...</p>
+    <p>❤️ Aana enaku nee dhaan venum 😭</p>
+
+    <p>👉 Nee ye ava unna evlo hurt pannalum nee avala evlo love panra...</p>
+    <p>❤️ Atha dhaan true love...</p>
+
+    <p>👉 Unaku avala evlo pudichuruku?</p>
+    <p>🥺 En life vida adhigam...</p>
+
+    <p>👉 Yaruku adagi pogatha nee...</p>
+    <p>💔 Sowmi kita dhaan en ego keel vizhundhuduchu...</p>
+
+    <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 QUIZ (YOUR QUESTIONS) -->
+<div class="page">
+    <h2>😏 Idhuku answer sollu...</h2>
+
+    <p>1. Naa unaku enna?</p>
+    <button onclick="answerClick(event)">❤️ Life</button>
+
+    <p>2. Unaku en mela kovam iruka?</p>
+    <button onclick="answerClick(event)">💔 Konjam...</button>
+
+    <p>3. Enna vittu poguviya?</p>
+    <button onclick="answerClick(event)">😭 Never</button>
+
+    <p>4. Naa unaku mukiyama?</p>
+    <button onclick="answerClick(event)">💖 Always</button>
+
+    <p>5. Naa call panna pick pannuva?</p>
+    <button onclick="answerClick(event)">📞 Pick pannuren</button>
+</div>
+
+<!-- FINAL -->
+<div class="page">
+    <img src="couple.jpg" class="main-photo">
+    <img src="bubu.gif" width="150">
+    <h1 class="final-text">Love You Dii Pondatii ❤️</h1>
+    <h2>You Are Mine Forever 💍</h2>
+</div>
+
+<script>
+let pages = document.querySelectorAll(".page");
+let current = 0;
+let bgm = document.getElementById("bgm");
+
+/* typing */
+let text = "Sorry dii pondatii... Naa romba hurt panniten... Aana unna vida mudiyathu 😔❤️";
+let i = 0;
+
+function typing(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 40);
+    }
+}
+typing();
+
+/* next */
+function nextPage(){
+    pages[current].classList.remove("active");
+    current++;
+    pages[current].classList.add("active");
+
+    if(current === 1){
+        bgm.volume = 0.3;
+        bgm.play().catch(()=>{});
+    }
+}
+
+/* emoji + next */
+function answerClick(e){
+    for(let i=0;i<5;i++){
+        let emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.innerHTML = ["❤️","💖","😍","🥺","💘"][Math.floor(Math.random()*5)];
+
+        emoji.style.left = (e.clientX + Math.random()*50 - 25) + "px";
+        emoji.style.top = (e.clientY + Math.random()*50 - 25) + "px";
+
+        document.body.appendChild(emoji);
+        setTimeout(()=> emoji.remove(),1000);
+    }
+
+    setTimeout(()=>{
+        nextPage();
+    }, 700);
+}
+</script>
+
+</body>
+</html>
